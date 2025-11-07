@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_delete
+access_document_signature_request,document.signature.request access,model_document_signature_request,base.group_user,1,1,1,1
+access_document_signature_request_line,document.signature.request.line access,model_document_signature_request_line,base.group_user,1,1,1,1

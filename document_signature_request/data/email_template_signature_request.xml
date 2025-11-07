@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Template de E-mail para notificar o signatário -->
+        <record id="email_template_signature_request" model="mail.template">
+            <field name="name">Solicitação de Assinatura de Documento</field>
+            <!-- O e-mail é enviado para cada linha, por isso o modelo é a linha -->
+            <field name="model_id" ref="document_signature_request.model_document_signature_request_line"/>
+            <field name="subject">Solicitação de Assinatura: ${object.request_id.name}</field>
+            <field name="email_to">${object.partner_id.email_formatted | safe}</field>
+            <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #333;">
+    <p>Olá ${object.partner_id.name},</p>
+    <p>
+        Você recebeu uma solicitação de assinatura para o documento
+        <strong>"${object.request_id.document_filename}"</strong>,
+        referente a <strong>"${object.request_id.name}"</strong>.
+    </p>
+    <p>
+        A solicitação foi enviada por ${object.request_id.requester_id.name}.
+    </p>
+    <p>
+        Por favor, acesse a sua instância do Odoo para revisar e assinar o documento.
+    </p>
+    <p style="margin-top: 20px;">
+        <!-- Em uma implementação com portal, este seria um link direto para a página de assinatura -->
+        <a t-attf-href="${ctx.get('web_base_url')}/web#id=${object.request_id.id}&amp;model=document.signature.request&amp;view_type=form"
+           style="background-color: #007bff; color: #ffffff; padding: 10px 15px; text-decoration: none; border-radius: 5px;">
+            Ver Solicitação no Odoo
+        </a>
+    </p>
+    <p style="margin-top: 30px; font-size: 12px; color: #888;">
+        Este é um e-mail automático. Por favor, não responda.
+    </p>
+</div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+</odoo>

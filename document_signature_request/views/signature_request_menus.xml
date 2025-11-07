@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Ação de Janela para Solicitações de Assinatura -->
+    <record id="action_document_signature_request" model="ir.actions.act_window">
+        <field name="name">Solicitações de Assinatura</field>
+        <field name="res_model">document.signature.request</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_document_signature_request_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Nenhuma solicitação de assinatura encontrada.
+            </p><p>
+                Crie uma nova solicitação para enviar documentos para assinatura.
+            </p>
+        </field>
+    </record>
+
+    <!-- Item de Menu dentro do módulo Documentos -->
+    <menuitem
+        id="menu_document_signature_root"
+        name="Assinaturas"
+        parent="documents.menu_root"
+        sequence="20"/>
+
+    <menuitem
+        id="menu_document_signature_request"
+        name="Solicitações de Assinatura"
+        parent="menu_document_signature_root"
+        action="action_document_signature_request"
+        sequence="10"/>
+</odoo>

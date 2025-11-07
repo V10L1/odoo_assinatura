@@ -1,0 +1,5 @@
+{
+  "name": "Módulo de Assinatura de Documentos para Odoo 19",
+  "description": "Gera um módulo completo para Odoo 19 que permite criar e gerenciar solicitações de assinatura de documentos, integrado ao módulo de Documentos do Odoo.",
+  "requestFramePermissions": []
+}

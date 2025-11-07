@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- View de Lista (Tree) -->
+    <record id="view_document_signature_request_tree" model="ir.ui.view">
+        <field name="name">document.signature.request.tree</field>
+        <field name="model">document.signature.request</field>
+        <field name="arch" type="xml">
+            <tree string="Solicitações de Assinatura" decoration-info="state=='draft'" decoration-muted="state=='canceled'" decoration-warning="state=='sent'" decoration-danger="state=='refused'" decoration-success="state=='signed'">
+                <field name="name"/>
+                <field name="document_id"/>
+                <field name="requester_id" widget="many2one_avatar_user"/>
+                <field name="date_sent"/>
+                <field name="date_signed"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-warning="state == 'sent'" decoration-success="state == 'signed'" decoration-danger="state == 'refused'" decoration-muted="state == 'canceled'"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- View de Formulário -->
+    <record id="view_document_signature_request_form" model="ir.ui.view">
+        <field name="name">document.signature.request.form</field>
+        <field name="model">document.signature.request</field>
+        <field name="arch" type="xml">
+            <form string="Solicitação de Assinatura">
+                <header>
+                    <button name="action_send_request" string="Enviar Solicitação" type="object" class="btn-primary" attrs="{'invisible': [('state', '!=', 'draft')]}" data-hotkey="s"/>
+                    <button name="action_sign" string="Assinar Documento (Simulação)" type="object" class="btn-secondary" attrs="{'invisible': [('state', '!=', 'sent')]}" data-hotkey="a"/>
+                    <button name="action_refuse" string="Recusar" type="object" attrs="{'invisible': [('state', '!=', 'sent')]}" data-hotkey="r"/>
+                    <button name="action_cancel" string="Cancelar" type="object" attrs="{'invisible': [('state', 'not in', ('draft', 'sent'))]}" data-hotkey="x"/>
+                    <button name="action_reset_to_draft" string="Redefinir para Rascunho" type="object" attrs="{'invisible': [('state', 'in', ('draft', 'signed'))]}" data-hotkey="d"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,sent,signed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Ex: Contrato de Prestação de Serviços..." attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="document_id" options="{'no_create': True, 'no_create_edit': True}" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="document_filename" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="requester_id" widget="many2one_avatar_user" readonly="1"/>
+                            <field name="date_sent" readonly="1"/>
+                            <field name="date_signed" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Signatários" name="signers">
+                            <field name="signer_line_ids" attrs="{'readonly': [('state', '!=', 'draft')]}">
+                                <tree editable="bottom">
+                                    <field name="partner_id" widget="many2one_avatar" options="{'no_create': True, 'no_create_edit': True}"/>
+                                    <field name="email" readonly="1"/>
+                                    <field name="state" widget="badge" decoration-info="state=='pending'" decoration-success="state=='signed'" decoration-danger="state=='refused'"/>
+                                    <field name="date_signed" readonly="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Documento" name="document_preview">
+                            <field name="document_binary" widget="pdf_viewer"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- View de Pesquisa -->
+    <record id="view_document_signature_request_search" model="ir.ui.view">
+        <field name="name">document.signature.request.search</field>
+        <field name="model">document.signature.request</field>
+        <field name="arch" type="xml">
+            <search string="Pesquisar Solicitações">
+                <field name="name" string="Assunto ou Documento"/>
+                <field name="requester_id"/>
+                <field name="signer_line_ids"/>
+                <separator/>
+                <filter string="Rascunho" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Enviado" name="sent" domain="[('state', '=', 'sent')]"/>
+                <filter string="Assinado" name="signed" domain="[('state', '=', 'signed')]"/>
+                <filter string="Recusado" name="refused" domain="[('state', '=', 'refused')]"/>
+                <separator/>
+                <filter string="Arquivado" name="inactive" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Agrupar por...">
+                    <filter string="Estado" name="groupby_state" context="{'group_by': 'state'}"/>
+                    <filter string="Solicitante" name="groupby_requester" context="{'group_by': 'requester_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+</odoo>
